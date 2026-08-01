@@ -10,7 +10,16 @@ const protectGame = asyncHandler(async (req, res, next) => {
   }
 
   const token = header.split(" ")[1];
-  const decoded = jwt.verify(token, process.env.JWT_SECRET_NODE);
+  // jwt.verify lanza si el token está expirado o firmado con otro secreto.
+  // Sin este catch el error llega al errorHandler sin status y sale como 500,
+  // en vez del 401 que el cliente necesita para limpiar sesión y re-loguear.
+  let decoded;
+  try {
+    decoded = jwt.verify(token, process.env.JWT_SECRET_NODE);
+  } catch (e) {
+    res.status(401);
+    throw new Error("Not authorized, token failed");
+  }
   if (decoded.scope !== "game") {
     res.status(401);
     throw new Error("Token inválido para el juego");
