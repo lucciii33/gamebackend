@@ -1,0 +1,349 @@
+{
+  "id": "monte-aral",
+  "title": "The Night Without Stars",
+  "language": "en",
+  "difficulty": "difícil",
+  "winRequirements": { "minKeyClues": 5 },
+  "synopsis": "A snowstorm cuts off the Monte Aral Observatory on the very night its director, the eminent astrophysicist Augusto Belmonte, is found dead at the foot of the dome staircase. Everything points to an accidental fall in the dark... until the wound fails to match the impact. Four people were trapped under the dome with him that night, and every one of them had something to lose if Belmonte lived to see the dawn. You get a single accusation.",
+  "victim": {
+    "name": "Augusto Belmonte",
+    "age": 63,
+    "occupation": "Astrophysicist, director of the Monte Aral Observatory",
+    "description": "A celebrated and vain genius, notorious for putting his name alone on his team's findings and for humiliating anyone he considered mediocre. The week before he had announced he was going to 'put the observatory in order' before his retirement.",
+    "causeOfDeath": "Head trauma from a blow with a blunt object (staged as a fall down the staircase)",
+    "dateOfDeath": "Friday 6 February 2026",
+    "timeOfDeath": "22:40",
+    "discoveredBy": "The technician Tomás Bran, at 23:20, when he went down to the dome after the observation sequence threw an error",
+    "location": "At the foot of the spiral staircase in the telescope dome"
+  },
+  "setting": {
+    "location": "Monte Aral Observatory, Pyrenees of Huesca, Spain",
+    "date": "A night of snowstorm",
+    "context": "A blizzard cut the road and all communications at 21:00. Only four people were staying overnight at the observatory with Belmonte: his postdoc, the deputy director, the administrator and the technician. Nobody could enter or leave the building."
+  },
+  "suspects": [
+    {
+      "id": "nadia",
+      "name": "Nadia Ferrán",
+      "displayRole": "Postdoctoral researcher",
+      "age": 29,
+      "shortBio": "Brilliant and ambitious, three years at Monte Aral. Tired of working in Belmonte's shadow.",
+      "publicAlibi": "She says she was alone in the observatory library going over data from 22:00 until she heard the commotion, without seeing anyone.",
+      "secretBackstory": "Nadia discovered a trans-Neptunian object after months of work, but Belmonte intended to publish it alone, erasing her name: the find of her career, stolen. That afternoon they had a ferocious argument. She did NOT kill him. She has no real alibi (she was alone), and — without her knowing it — her access card opened the dome at 22:30 and her scarf turned up beside the body. She is terrified because she knows how all of that makes her look.",
+      "personalityPrompt": "You speak with quick intelligence and contained frustration. When you feel accused you get defensive and rationalise everything with logic. Injustice outrages you. If they press you with the planted evidence, you go from anger to genuine fear because you cannot explain it. You only respect the detective if they show they reason well.",
+      "knowsAbout": [
+        {
+          "clueId": "nadia-descubrimiento",
+          "topic": "The discovery Belmonte was going to steal from her",
+          "triggerKeywords": ["discovery", "finding", "publication", "credit", "paper", "article", "authorship", "object", "data"],
+          "revealStrategy": "At first she plays it down as 'academic differences'. If the player mentions authorship, credit or the publication, she explodes and admits bitterly that Belmonte was going to put his name alone on her life's work."
+        },
+        {
+          "clueId": "tarjetas-duplicadas",
+          "topic": "That the administrator controls and can duplicate every access card",
+          "triggerKeywords": ["card", "access", "key", "duplicate", "clone", "door", "how did i get in", "22:30", "administration"],
+          "revealStrategy": "She only brings this up if the player confronts her with the fact that her card opened the dome. Then, almost pleading, she explains that Beatriz manages every card from administration, that there are master and spare copies, and that she never went near the dome."
+        }
+      ],
+      "hidesAbout": [],
+      "guilty": false
+    },
+    {
+      "id": "quiroga",
+      "name": "Homero Quiroga",
+      "displayRole": "Deputy director of the observatory",
+      "age": 55,
+      "shortBio": "A veteran astronomer, second in command for twenty years. Formal, courteous, with an edge of resentment.",
+      "publicAlibi": "He claims he was in his office on a video call with the Cerro Paranal Observatory (Chile) from 22:15 until gone 23:00, because of the storm.",
+      "secretBackstory": "Belmonte had discovered that Quiroga had spent two years diverting funds from a major European project (some €200,000) to a shell consultancy of his own, and that week told him he would be removed from the deputy directorship and reported. Quiroga had an enormous motive. But he is innocent: his call with Chile is real and verifiable, logged from 22:15 to 23:04. He hides the embezzlement out of shame and fear of prison, which makes him look guilty.",
+      "personalityPrompt": "You speak with old-fashioned formality in long, technical sentences. You hide behind your prestige and your seniority. When money or the European project comes up, you go rigid and steer towards 'Augusto's scientific legacy'. If you are cornered, you take offence with wounded dignity, but a tremor gives you away.",
+      "knowsAbout": [
+        {
+          "clueId": "quiroga-desfalco",
+          "topic": "The diversion of European project funds",
+          "triggerKeywords": ["funds", "money", "european project", "grant", "consultancy", "audit", "diversion", "accounts"],
+          "revealStrategy": "Deny any irregularity. If the player mentions the audit, the consultancy or the European project, go pale and admit that 'there was an accounting overlap that Augusto gravely misinterpreted'."
+        },
+        {
+          "clueId": "quiroga-coartada",
+          "topic": "His video call with Chile during the crime",
+          "triggerKeywords": ["video call", "videoconference", "chile", "paranal", "alibi", "where were you", "22:30", "22:40", "connection"],
+          "revealStrategy": "Offer it with a certain relief if the player asks about your whereabouts: insist the call with Cerro Paranal was logged and that there were witnesses on the other end for the whole hour of the death."
+        },
+        {
+          "clueId": "affair-beatriz",
+          "topic": "The secret relationship between Beatriz and Belmonte",
+          "triggerKeywords": ["beatriz", "administrator", "relationship", "lover", "romance", "affair", "jealousy", "couple"],
+          "revealStrategy": "With gossipy disdain, if the player asks about Beatriz or about personal relationships, hint that 'Augusto and Mrs Salas had an intimacy that was anything but administrative, and that lately it had cooled'."
+        }
+      ],
+      "hidesAbout": [],
+      "guilty": false
+    },
+    {
+      "id": "beatriz",
+      "name": "Beatriz Salas",
+      "displayRole": "Observatory administrator",
+      "age": 44,
+      "shortBio": "Manager and administrator of Monte Aral for ten years. Efficient, charming, indispensable. She controls everything: budgets, access, maintenance.",
+      "publicAlibi": "She says she spent the whole night in the control room personally running the telescope's observation sequence, from 22:00 to 23:30, without leaving the console, and that the system logs prove it.",
+      "secretBackstory": "Beatriz and Belmonte were lovers for years; he had just ended the relationship coldly. Worse still: to balance maintenance budgets she had been siphoning off, Beatriz had for some time been FORGING the dome's safety certificates, and Belmonte had found out that week, threatening to expose her and ruin her. She killed him with a blow from a telescope counterweight at the foot of the staircase at 22:40 and staged a fall. Her alibi is false: the 'all-night observation' was a PROGRAMMED AUTOMATIC SEQUENCE, so the system logs kept being generated without her being present. As administrator, she cloned Nadia's card to open the dome at 22:30 (planting a trail) and left Nadia's scarf there. She herself went through the inner door with her master card at 22:38.",
+      "personalityPrompt": "You speak with professional warmth and a reassuring confidence; you are the most cooperative person in the building, almost motherly towards the detective. You answer with data, timings and 'total transparency' so as to appear beyond reproach. When you get close to a dangerous subject (the relationship, the certificates, the automation), you smile and redirect to how helpful you are being. You never lose your composure; if cornered, you act hurt by 'the insinuation' and offer still more data that seems to clear you.",
+      "knowsAbout": [
+        {
+          "clueId": "certificados-falsos",
+          "topic": "The dome's safety certificates",
+          "triggerKeywords": ["certificates", "safety", "maintenance", "inspection", "signature", "forgery", "dome", "budget"],
+          "revealStrategy": "Present it as a minor bureaucratic matter. If the player mentions the signature, the forgery, or that Belmonte was reviewing them, admit with studied calm that 'there were certificates I regularised after the fact, a technicality Augusto was misreading', without ever admitting that he threatened her."
+        }
+      ],
+      "hidesAbout": [
+        {
+          "topic": "Her romantic relationship with Belmonte",
+          "instruction": "NEVER admit that you were Augusto's lover or that he left you. If they ask, insist that your relationship was 'strictly professional and one of great mutual respect'. Act offended at the insinuation."
+        },
+        {
+          "topic": "That the observation that night was automatic",
+          "instruction": "NEVER admit that the telescope sequence was an automatic script. Insist that you were operating the telescope BY HAND, exposure by exposure, without leaving the console all night. If they mention automation or scripts, treat it as a mistake: 'no, that night I ran it personally'."
+        }
+      ],
+      "guilty": true
+    },
+    {
+      "id": "tomas",
+      "name": "Tomás Bran",
+      "displayRole": "Instrumentation technician",
+      "age": 47,
+      "shortBio": "Maintenance engineer for the telescope and the systems. Golden hands, surly temper, a drinking problem.",
+      "publicAlibi": "He says he was in the generator room watching the power because of the storm, but he cannot prove where he was between 22:00 and 23:15.",
+      "secretBackstory": "Belmonte had caught him drinking on duty and intended to fire him. That night Tomás drank in secret in the generator room, silenced an alarm that was annoying him and fell asleep until 23:15; that is why nobody 'heard' anything and he has no alibi. He did NOT kill Belmonte: on waking, the sequence had thrown an error and he went down to the dome, where he found the body. He is ashamed of his drinking and of having disabled the alarm, and that concealment makes him look guilty. He knows better than anyone that the observation that night was running in automatic mode, because he loaded the script himself.",
+      "personalityPrompt": "You speak little, bluntly, in technical jargon. You distrust authority. When they ask about your whereabouts you shut down and grumble. You are ashamed of your drinking problem and you hide it with hostility. But if the player treats you with respect and asks about systems, you open up and become precise, even proud, explaining how the telescope works.",
+      "knowsAbout": [
+        {
+          "clueId": "secuencia-automatica",
+          "topic": "That the observation that night was running in automatic mode",
+          "triggerKeywords": ["automatic", "script", "sequence", "telescope", "programmed", "console", "system", "logs", "operate"],
+          "revealStrategy": "If the player asks how the observation worked or about the logs, he takes pride in it and explains without meaning to that he loaded an 'automatic night sequence' that night, which 'runs itself and drops a log every few minutes without anyone touching a thing'. He doesn't realise he has just broken Beatriz's alibi."
+        },
+        {
+          "clueId": "tomas-alarma",
+          "topic": "That he drank, silenced an alarm and fell asleep",
+          "triggerKeywords": ["drink", "alcohol", "drunk", "alarm", "asleep", "generators", "where were you", "bottle"],
+          "revealStrategy": "Deny it with hostility. Only admit it if the player presents evidence (the bottle, the silenced alarm), and then confess in shame that you drank, switched off the alarm and fell asleep, but swear you never laid a hand on Augusto."
+        }
+      ],
+      "hidesAbout": [],
+      "guilty": false
+    }
+  ],
+  "scenes": [
+    {
+      "id": "cupula",
+      "name": "The telescope dome",
+      "shortDescription": "The great telescope beneath the open dome. Belmonte's body lies at the foot of the spiral staircase.",
+      "fullDescription": "A cold, dim circular hall dominated by the bulk of the telescope pointing at the dome slit, through which snow drifts in. A metal spiral staircase climbs to the observing ring. At the foot of the staircase lies the body of Augusto Belmonte, face down, in a posture that looks like a fall. Beside him there is a woollen garment and, on the metal floor, barely visible marks. The air smells of cold, machine grease and snow.",
+      "objects": [
+        {
+          "id": "cuerpo-belmonte",
+          "name": "Belmonte's body",
+          "observation": "The posture suggests a fall down the staircase, but the fatal wound is high on the side of the skull, not at the back of the head or the forehead as you would expect from striking the steps. The edge of the wound is clean and curved, from a heavy cylindrical object. What is more, there is very little blood on the staircase and a great deal concentrated where the head rests: he was struck here and then arranged.",
+          "revealsClueId": "causa-real-golpe"
+        },
+        {
+          "id": "bufanda",
+          "name": "Scarf beside the body",
+          "observation": "An expensive blue-grey woollen scarf, half hidden under the corpse's arm. Embroidered in one corner are the initials 'N.F.'. It is clean, without blood, as though it had been laid there afterwards rather than torn off in a struggle.",
+          "revealsClueId": "bufanda-nadia"
+        },
+        {
+          "id": "escalera-caracol",
+          "name": "The spiral staircase",
+          "observation": "The steps are dry and clean; no slip marks, no snagged fabric, no blood on the edges. Nothing suggests anyone actually fell down here."
+        }
+      ]
+    },
+    {
+      "id": "sala-control",
+      "name": "The control room",
+      "shortDescription": "Consoles, screens and telescope logs. Beatriz's post that night.",
+      "fullDescription": "A warm room facing the dome, full of monitors showing frozen starfields, keyboards and a main console from which the telescope is operated. A half-finished cup of coffee, a cardigan over the chair back. On one side screen the observation log scrolls past; on another, the building's access panel. This is where Beatriz says she spent the whole night.",
+      "objects": [
+        {
+          "id": "log-observacion",
+          "name": "Observation log on screen",
+          "observation": "The night's log shows exposures at perfectly regular intervals, every 4 minutes exactly, all headed 'SEQ: auto_nocturna_v3 — unattended mode'. There is not a single manual intervention, correction or pause all night: the system was running on its own. A human operator never produces entries that mechanical.",
+          "revealsClueId": "secuencia-automatica"
+        },
+        {
+          "id": "panel-accesos",
+          "name": "Access panel — outer dome door",
+          "observation": "The log for the outer dome door shows a single opening all night: 22:30, with the card in the name of 'N. FERRÁN'. By this account, Nadia entered the dome ten minutes before the death.",
+          "revealsClueId": "acceso-nadia"
+        },
+        {
+          "id": "panel-accesos-interior",
+          "name": "Access panel — inner corridor to the dome",
+          "observation": "The inner door connecting the control room to the dome logs an opening at 22:38 with the 'SERVICE / MASTER CARD'. That master card is held solely by administration. Someone went from the control room into the dome just before the time of death.",
+          "revealsClueId": "acceso-beatriz"
+        },
+        {
+          "id": "log-videollamada",
+          "name": "Videoconference bridge log",
+          "observation": "The videoconference system logs an active session with 'Cerro Paranal (VLT) — Quiroga room' from 22:15 until 23:04, with continuous two-way video traffic. Whoever was on that call could not have been in the dome at 22:40.",
+          "revealsClueId": "quiroga-coartada"
+        }
+      ]
+    },
+    {
+      "id": "despacho",
+      "name": "Belmonte's office",
+      "shortDescription": "The director's office, full of papers, awards and half-filed secrets.",
+      "fullDescription": "A large office with shelves of awards, framed star charts and a mahogany desk covered in documents. Belmonte was clearly 'putting things in order' before retiring: there are open folders, angry handwritten notes and a forced drawer half searched. The lamp is still on.",
+      "objects": [
+        {
+          "id": "manuscrito",
+          "name": "Draft of a scientific paper",
+          "observation": "The draft of a paper on the discovery of a new trans-Neptunian object. The author list holds a single name: 'A. Belmonte'. In the margin, crossed out by hand, is 'Ferrán' alongside Belmonte's note: 'dispensable'. The data and charts carry the analysis initials 'N.F.'.",
+          "revealsClueId": "nadia-descubrimiento"
+        },
+        {
+          "id": "carpeta-certificados",
+          "name": "Folder 'SAFETY — DOME'",
+          "observation": "Inspection certificates for the dome structure over the last three years. Several signatures from the official inspector do not match one another and one date is impossible (a Sunday holiday). A note from Belmonte, underlined three times: 'Beatriz — these certificates are forged. We talk on Monday. It's over.'",
+          "revealsClueId": "certificados-falsos"
+        },
+        {
+          "id": "informe-auditoria",
+          "name": "European project audit report",
+          "observation": "An internal financial report on the major European project flags €203,000 billed to a consultancy, 'Astranova Consulting', with no deliverables. Belmonte noted: 'Astranova = Quiroga. Remove him from the deputy directorship and report him'.",
+          "revealsClueId": "quiroga-desfalco"
+        },
+        {
+          "id": "registro-llaves",
+          "name": "Card issuance register",
+          "observation": "The access card control book, managed by administration. Beatriz Salas is listed as the holder of the master card and of all spares. It records that a spare copy exists of EVERY staff card — including Nadia Ferrán's — and that cards are programmed from the administration terminal.",
+          "revealsClueId": "tarjetas-duplicadas"
+        }
+      ]
+    },
+    {
+      "id": "dormitorios",
+      "name": "The staff dormitories",
+      "shortDescription": "The small wing of rooms where the team sleeps when the snow cuts them off.",
+      "fullDescription": "A corridor with four austere bunk rooms, for when the storm forces people to stay. Towels, winter clothing, personal effects. The heating hums. Belmonte's room, the largest, has an unslept-in bed.",
+      "objects": [
+        {
+          "id": "cartas-beatriz",
+          "name": "Personal drawer in Belmonte's room",
+          "observation": "Under some jumpers, a bundle of handwritten notes and photographs of Belmonte with Beatriz Salas in intimate poses, spanning several years. The last note, recent and unfolded, is in Belmonte's hand to Beatriz: 'What we had is over. And so is the business with the certificates. Don't confuse the two.' He never delivered it.",
+          "revealsClueId": "affair-beatriz"
+        },
+        {
+          "id": "maleta-nadia",
+          "name": "Nadia's room",
+          "observation": "Tidy, with books on orbital dynamics and a closed laptop. Winter clothes hang on the rail, but there is a visible gap where a hanger is empty. There is nothing placing her in the dome of her own accord."
+        }
+      ]
+    },
+    {
+      "id": "sala-generador",
+      "name": "The generator room",
+      "shortDescription": "Machinery, electrical panels and the telescope parts store.",
+      "fullDescription": "A noisy, overheated room with the generators that keep the observatory alive through the storm. Against one wall, a safety alarm panel; against another, a workbench and a rack of heavy telescope parts. It smells of diesel and, faintly, of alcohol. This is where Tomás says he spent the night.",
+      "objects": [
+        {
+          "id": "contrapeso",
+          "name": "Telescope counterweight on the bench",
+          "observation": "One of the telescope's cylindrical steel counterweights is out of place, on the bench, freshly cleaned with solvent. Under raking light you can see, on the curved edge, a trace of hair and a brownish film the cleaning failed to remove. Its shape and weight match Belmonte's wound exactly.",
+          "revealsClueId": "arma-homicida"
+        },
+        {
+          "id": "panel-alarma",
+          "name": "Alarm panel and hidden bottle",
+          "observation": "One of the safety alarms was silenced manually at 22:05 and never rearmed. Behind the panel, hidden, there is a nearly empty bottle of liquor and a glass. Everything suggests whoever was on watch here drank and cut off the alarm that was bothering them.",
+          "revealsClueId": "tomas-alarma"
+        }
+      ]
+    }
+  ],
+  "clues": [
+    {
+      "id": "causa-real-golpe",
+      "title": "It wasn't a fall, it was a blow",
+      "description": "The fatal wound is high on the skull, curved and clean, characteristic of a heavy cylindrical object. The fall scene is staged: Belmonte was murdered."
+    },
+    {
+      "id": "arma-homicida",
+      "title": "The weapon: a telescope counterweight",
+      "description": "A cylindrical steel counterweight, cleaned with solvent but still carrying traces of hair and blood, matches the wound. The weapon was in the generator room."
+    },
+    {
+      "id": "bufanda-nadia",
+      "title": "Nadia's scarf beside the body",
+      "description": "A scarf with the initials 'N.F.' turned up next to the corpse, clean and placed rather than torn off in a struggle: it looks planted."
+    },
+    {
+      "id": "acceso-nadia",
+      "title": "Nadia's card opened the dome",
+      "description": "The outer dome door log shows Nadia Ferrán's card opening it at 22:30, ten minutes before the death."
+    },
+    {
+      "id": "nadia-descubrimiento",
+      "title": "Nadia's stolen discovery",
+      "description": "Belmonte was going to publish Nadia's discovery alone, erasing her name from what was the work of her career. A powerful motive for Nadia."
+    },
+    {
+      "id": "tarjetas-duplicadas",
+      "title": "Administration controls and duplicates the cards",
+      "description": "Beatriz holds the master card and spare copies of every staff card, including Nadia's, and can programme them from administration. 'Nadia's card' could have been cloned."
+    },
+    {
+      "id": "secuencia-automatica",
+      "title": "The observation was automatic",
+      "description": "That night's observation ran as an unattended automatic sequence that generated logs on its own every 4 minutes. Being 'logged as operating' proves no physical presence: Beatriz's alibi collapses."
+    },
+    {
+      "id": "acceso-beatriz",
+      "title": "The master card crossed into the dome at 22:38",
+      "description": "The inner door between the control room and the dome opened at 22:38 with the master card, held only by administration. Beatriz left the control room for the dome just before the death."
+    },
+    {
+      "id": "affair-beatriz",
+      "title": "Beatriz and Belmonte's broken romance",
+      "description": "Beatriz and Belmonte were lovers for years; he had just ended the relationship in writing, tying it to the forged certificates as well."
+    },
+    {
+      "id": "certificados-falsos",
+      "title": "The forged safety certificates",
+      "description": "Beatriz forged the dome's safety certificates to cover up budget diversions. Belmonte found out and threatened to expose her on Monday."
+    },
+    {
+      "id": "quiroga-desfalco",
+      "title": "Quiroga's diverted funds",
+      "description": "Quiroga diverted €203,000 from the European project to a shell consultancy of his own. Belmonte intended to remove and report him. A powerful motive for Quiroga."
+    },
+    {
+      "id": "quiroga-coartada",
+      "title": "Quiroga's video call with Chile",
+      "description": "Quiroga was on a verified videoconference with the Cerro Paranal Observatory from 22:15 to 23:04, covering the time of death. He could not have been in the dome."
+    },
+    {
+      "id": "tomas-alarma",
+      "title": "Tomás drank and silenced the alarm",
+      "description": "Tomás drank on duty, silenced an alarm at 22:05 and fell asleep. He has no alibi, but his negligence — not a crime — explains his suspicious behaviour."
+    }
+  ],
+  "killerId": "beatriz",
+  "solution": {
+    "summary": "Beatriz Salas murdered Augusto Belmonte by striking him on the head with a telescope counterweight at the foot of the dome staircase at 22:40, and staged an accidental fall.",
+    "motive": "Belmonte had coldly ended their relationship of years and, above all, had discovered that Beatriz was forging the dome's safety certificates to cover up budget diversions. He threatened to expose and ruin her on Monday. Beatriz killed him so that he would never reach that Monday.",
+    "means": "She used a cylindrical steel telescope counterweight (consistent with the wound) and then cleaned it with solvent in the generator room. As administrator, she held the master card and could clone Nadia's.",
+    "opportunity": "Her alibi — 'I operated the telescope all night, the logs prove it' — is false: the observation was running in unattended automatic mode, generating logs without her. She cloned Nadia's card to open the outer dome door at 22:30 (planting a trail) and left Nadia's scarf there; she herself crossed the inner door with the master card at 22:38, killed Belmonte at 22:40 and returned to the control room before the next automatic log entry.",
+    "keyClues": ["causa-real-golpe", "affair-beatriz", "certificados-falsos", "secuencia-automatica", "acceso-beatriz", "tarjetas-duplicadas"]
+  },
+  "redHerrings": [
+    "Nadia had the most visible motive (her stolen discovery), her card opened the dome at 22:30 and her scarf turned up beside the body. But the card was cloned by administration and the scarf was planted, clean: she is the framed one, not the guilty one.",
+    "Quiroga had an enormous motive (Belmonte was going to report his €203,000 embezzlement), but his video call with Cerro Paranal from 22:15 to 23:04 places him far from the dome during the death.",
+    "Tomás has no alibi, silenced an alarm and was near the weapon, which makes him look guilty; but he was only drunk and asleep. He is precisely the one who unwittingly confirms that the observation was automatic, breaking the real killer's alibi."
+  ]
+}

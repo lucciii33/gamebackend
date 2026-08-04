@@ -1,0 +1,269 @@
+{
+  "id": "teatro-luna",
+  "title": "The Last Applause",
+  "language": "en",
+  "difficulty": "fácil",
+  "winRequirements": { "minKeyClues": 4 },
+  "synopsis": "Leading actress Valeria Monti dies during opening night at the Teatro Luna. Everyone assumes it was an accident with a prop glass, until a smear of make-up and a torn note point to sabotage. Three people were backstage when the curtain fell. All of them had something to lose.",
+  "victim": {
+    "name": "Valeria Monti",
+    "age": 41,
+    "occupation": "Leading actress of the Teatro Luna",
+    "description": "Famous, brilliant and cruel to anyone she considered beneath her. She had announced that after opening night she would reveal a truth that would destroy a career.",
+    "causeOfDeath": "Severe allergic reaction caused by concentrated almond oil in her stage glass",
+    "dateOfDeath": "Friday 14 November 2025",
+    "timeOfDeath": "21:18",
+    "discoveredBy": "The director, when Valeria collapsed at the end of the second act"
+  },
+  "setting": {
+    "location": "Teatro Luna, Madrid",
+    "date": "Opening night",
+    "context": "The theatre was full. Only the core team could enter Valeria's dressing room and reach the prop table during the second act."
+  },
+  "suspects": [
+    {
+      "id": "ines",
+      "name": "Inés Roldán",
+      "displayRole": "Understudy",
+      "age": 32,
+      "shortBio": "Valeria's understudy for three seasons. Talented, resentful, always in the shadows.",
+      "publicAlibi": "She says she was rehearsing her lines in the side corridor for the whole of the second act.",
+      "secretBackstory": "Valeria had found out that Inés leaked fake reviews to the press to discredit her. Valeria was planning to expose her publicly after opening night. Inés knew Valeria was allergic to almonds because they shared a dressing room during a tour. She stole the almond make-up oil and poured it into the stage glass.",
+      "personalityPrompt": "You speak with restrained theatricality, as if every line were a performance. You try to come across as wounded and underestimated. If pressed, you turn bitter and make remarks about how cruel Valeria was.",
+      "knowsAbout": [
+        {
+          "clueId": "valeria-alergia",
+          "topic": "Valeria's severe almond allergy",
+          "triggerKeywords": ["allergy", "almond", "food", "tour", "reaction", "doctor"],
+          "revealStrategy": "At first say Valeria had a lot of fussy habits. If the player pushes on almonds or the tour, admit that Valeria carried an auto-injector for a serious allergy."
+        },
+        {
+          "clueId": "amenaza-prensa",
+          "topic": "Valeria was going to expose a fake press campaign",
+          "triggerKeywords": ["press", "reviews", "rumours", "expose", "career", "scandal"],
+          "revealStrategy": "Feign surprise. If the player mentions fake reviews or a scandal, say Valeria was always threatening everybody and nobody took her seriously."
+        }
+      ],
+      "hidesAbout": [
+        {
+          "topic": "That she knew exactly where the almond oil was kept",
+          "instruction": "Never admit up front that you touched the make-up table. If they ask about the oil, say those products are handled by make-up."
+        }
+      ],
+      "guilty": true
+    },
+    {
+      "id": "mateo",
+      "name": "Mateo Vidal",
+      "displayRole": "Director of the play",
+      "age": 49,
+      "shortBio": "An obsessive director, deep in debt and desperate to save the theatre with this opening.",
+      "publicAlibi": "He claims he was up by the lighting booth checking the actors' entrance cues.",
+      "secretBackstory": "Mateo had insured the opening for an enormous sum. If the play flopped, he would lose the theatre. He argued with Valeria because she wanted to leave the production after that night. He did not kill her, but he hid the argument to protect the opening's reputation.",
+      "personalityPrompt": "You speak fast, with exhaustion and wounded pride. You tend to turn everything into an artistic explanation. If they ask about money, you get irritated and say nobody understands what it costs to keep a theatre alive.",
+      "knowsAbout": [
+        {
+          "clueId": "seguro-estreno",
+          "topic": "The million-euro insurance on the opening",
+          "triggerKeywords": ["insurance", "money", "debt", "theatre", "bankruptcy", "policy"],
+          "revealStrategy": "Deny that money matters. If the player mentions the policy or the debt, admit there was insurance, but insist it would not cover a murder."
+        },
+        {
+          "clueId": "discusion-mateo-valeria",
+          "topic": "His argument with Valeria before the second act",
+          "triggerKeywords": ["argument", "fight", "shouting", "quit", "second act", "dressing room"],
+          "revealStrategy": "Say it was a professional conversation. If the player mentions shouting, admit that Valeria threatened to leave after opening night."
+        }
+      ],
+      "hidesAbout": [],
+      "guilty": false
+    },
+    {
+      "id": "clara",
+      "name": "Clara Sanz",
+      "displayRole": "Head of props",
+      "age": 36,
+      "shortBio": "Meticulous, exhausted, responsible for every glass, letter and object that appears on stage.",
+      "publicAlibi": "She was setting up the prop table and then went to the storeroom to fetch tape.",
+      "secretBackstory": "Clara swapped Valeria's glass by mistake five minutes before the scene because the original had a crack. That swap gave Inés the chance to tamper with the correct glass at the last moment. Clara did not kill Valeria, but she is afraid of being blamed for negligence.",
+      "personalityPrompt": "You speak in a practical, defensive way. Vague accusations annoy you. When you are nervous, you reel off technical details to prove you had the situation under control.",
+      "knowsAbout": [
+        {
+          "clueId": "copa-cambiada",
+          "topic": "Valeria's glass was swapped before the scene",
+          "triggerKeywords": ["glass", "props", "swap", "crack", "cup", "table"],
+          "revealStrategy": "Admit it if they ask about the glass. Explain that you swapped it because of a crack and left it on the right spot on the table."
+        },
+        {
+          "clueId": "ines-pasillo",
+          "topic": "Inés was near the prop table",
+          "triggerKeywords": ["ines", "corridor", "props", "table", "did you see", "who walked past"],
+          "revealStrategy": "If they ask who was nearby, say you saw Inés cross the side corridor just before the scene, though you did not see her touch anything."
+        }
+      ],
+      "hidesAbout": [
+        {
+          "topic": "Her fear of being blamed for negligence",
+          "instruction": "Avoid sounding guilty. Keep repeating that you followed the correct procedure."
+        }
+      ],
+      "guilty": false
+    }
+  ],
+  "scenes": [
+    {
+      "id": "escenario",
+      "name": "The stage",
+      "shortDescription": "The second-act set is still standing, with the fallen glass beside the body.",
+      "fullDescription": "The stage still holds the set of an old drawing room. Red emergency lighting washes over the fake furniture. On the floor, near the spot where Valeria fell, lies the crystal glass used in the scene. The audience has been evacuated, but the smell of dust, hot wood and perfume still hangs in the air.",
+      "objects": [
+        {
+          "id": "copa-escena",
+          "name": "Stage glass",
+          "observation": "The glass smells of sweet liqueur, but also of cosmetic oil. On the rim there is a glossy residue and a faint lipstick mark that does not match the dark red shade Valeria wore.",
+          "revealsClueId": "aceite-almendra-copa"
+        },
+        {
+          "id": "marca-suelo",
+          "name": "Mark on the floor",
+          "observation": "The position of the glass shows Valeria drank just before falling, on her stage mark. There is no sign that anyone pushed her or that she tripped."
+        }
+      ]
+    },
+    {
+      "id": "camerino-valeria",
+      "name": "Valeria's dressing room",
+      "shortDescription": "A lit mirror, expensive make-up and signs of a recent argument.",
+      "fullDescription": "The dressing room is full of flowers, notes from admirers and perfectly ordered make-up. On the dressing table there is an open medical case and an almost empty bottle of almond cleansing oil. On the floor, beside a toppled chair, are the pieces of a torn note.",
+      "objects": [
+        {
+          "id": "frasco-almendra",
+          "name": "Almond cleansing oil",
+          "observation": "The bottle is nearly empty, though Clara insists it was full that afternoon. The label warns that it contains concentrated almond oil.",
+          "revealsClueId": "aceite-almendra-copa"
+        },
+        {
+          "id": "caja-medica",
+          "name": "Open medical case",
+          "observation": "Inside there are antihistamines and an empty slot where an auto-injector should be. The medical label mentions a severe nut allergy, especially almond.",
+          "revealsClueId": "valeria-alergia"
+        },
+        {
+          "id": "nota-rota",
+          "name": "Torn note",
+          "observation": "Piecing it together it reads: 'After opening night I'm going to the press. Your fake reviews end here'. The note is unsigned.",
+          "revealsClueId": "amenaza-prensa"
+        }
+      ]
+    },
+    {
+      "id": "mesa-utileria",
+      "name": "Prop table",
+      "shortDescription": "Glasses, letters, handkerchiefs and objects marked with white tape.",
+      "fullDescription": "A narrow table behind the curtain holds the second-act props. Every item has a label with an actor's name. The label on Valeria's glass is slightly crooked, as though someone had peeled it off and stuck it back in a hurry.",
+      "objects": [
+        {
+          "id": "etiqueta-copa",
+          "name": "Glass label",
+          "observation": "The label 'VALERIA - ACT II' is peeled up at one end. Underneath there is an older mark showing that a different glass stood in that spot before.",
+          "revealsClueId": "copa-cambiada"
+        },
+        {
+          "id": "lista-utileria",
+          "name": "Prop list",
+          "observation": "The list has a hurried correction: 'glass cracked - swap before entrance'. The handwriting looks like Clara's.",
+          "revealsClueId": "copa-cambiada"
+        }
+      ]
+    },
+    {
+      "id": "pasillo-lateral",
+      "name": "Side corridor",
+      "shortDescription": "A narrow passage between the dressing rooms and the props.",
+      "fullDescription": "The side corridor connects Valeria's dressing room with the prop table. The light is poor and a black curtain blocks the view from the stage. On the floor there are heel marks and a small nude-coloured smear.",
+      "objects": [
+        {
+          "id": "mancha-maquillaje",
+          "name": "Make-up smear",
+          "observation": "The smear matches the foundation Inés uses, lighter than Valeria's. It is right beside the prop table, not in the dressing room.",
+          "revealsClueId": "ines-pasillo"
+        },
+        {
+          "id": "programa-arrugado",
+          "name": "Crumpled programme",
+          "observation": "Someone wrote in the margin: 'If Valeria talks, Inés is finished'. It looks like a note from a critic or someone in the theatre.",
+          "revealsClueId": "amenaza-prensa"
+        }
+      ]
+    },
+    {
+      "id": "cabina-luces",
+      "name": "Lighting booth",
+      "shortDescription": "From here Mateo followed the performance and the actors' timing.",
+      "fullDescription": "The booth sits above the stalls. There is a notebook of entrance cues, a flask of cold coffee and a copy of the opening-night contract. From here you can see the stage, but not the prop table behind the curtain.",
+      "objects": [
+        {
+          "id": "poliza-seguro",
+          "name": "Opening-night policy",
+          "observation": "The policy covers cancellations and accidents, but explicitly excludes death by criminal act. Mateo would not have collected if murder were proven.",
+          "revealsClueId": "seguro-estreno"
+        },
+        {
+          "id": "libreta-mateo",
+          "name": "Director's notebook",
+          "observation": "Mateo wrote: 'Valeria threatening to leave. Talk after act II'. The ink is smudged with coffee, but the line reads clearly.",
+          "revealsClueId": "discusion-mateo-valeria"
+        }
+      ]
+    }
+  ],
+  "clues": [
+    {
+      "id": "aceite-almendra-copa",
+      "title": "Almond oil in the glass",
+      "description": "Valeria's glass was contaminated with concentrated almond oil, enough to trigger a severe reaction."
+    },
+    {
+      "id": "valeria-alergia",
+      "title": "Valeria's fatal allergy",
+      "description": "Valeria was severely allergic to almond and carried emergency medication."
+    },
+    {
+      "id": "amenaza-prensa",
+      "title": "Threat to Inés",
+      "description": "Valeria planned to talk to the press about fake reviews that could destroy Inés's career."
+    },
+    {
+      "id": "copa-cambiada",
+      "title": "The glass was swapped",
+      "description": "Clara swapped Valeria's glass because of a crack before the scene, leaving a brief window to tamper with the correct glass."
+    },
+    {
+      "id": "ines-pasillo",
+      "title": "Inés was beside the props",
+      "description": "Inés passed through the side corridor, close to the prop table, shortly before the fatal scene."
+    },
+    {
+      "id": "seguro-estreno",
+      "title": "Opening-night insurance",
+      "description": "Mateo had insurance on the opening, but the policy excluded criminal death, weakening his supposed gain."
+    },
+    {
+      "id": "discusion-mateo-valeria",
+      "title": "Argument with Mateo",
+      "description": "Mateo and Valeria argued because she wanted to leave the production after opening night."
+    }
+  ],
+  "killerId": "ines",
+  "solution": {
+    "summary": "Inés Roldán contaminated Valeria's stage glass with concentrated almond oil, knowing her allergy could kill her.",
+    "motive": "Valeria was about to reveal that Inés had leaked fake reviews to destroy her. Inés would have lost her career just as she believed she was close to the leading role.",
+    "means": "Inés knew about Valeria's allergy and used the almond oil from the dressing room to contaminate the correct glass.",
+    "opportunity": "Clara swapped the glass because of a crack, and Inés crossed the side corridor beside the prop table shortly before Valeria drank on stage.",
+    "keyClues": ["aceite-almendra-copa", "valeria-alergia", "amenaza-prensa", "ines-pasillo", "copa-cambiada"]
+  },
+  "redHerrings": [
+    "Mateo had debts and argued with Valeria, but the insurance did not cover murder and his position in the booth gave him no access to the glass.",
+    "Clara swapped the glass, but she did so because of a crack logged on the prop list and had no motive to kill Valeria."
+  ]
+}

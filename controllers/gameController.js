@@ -1,6 +1,12 @@
 const asyncHandler = require("express-async-handler");
 const GameSession = require("../model/GameSessionModel");
-const { listCases, getCase, getPublicCaseView } = require("../cases");
+const {
+  listCases,
+  getCase,
+  getPublicCaseView,
+  availableLanguages,
+  normalizeLanguage,
+} = require("../cases");
 const { requiredKeyClues } = require("../cases/validateCase");
 const { interrogate, exploreObject } = require("../services/detectiveService");
 
@@ -30,12 +36,21 @@ function assertOwnsSession(req, session) {
   }
 }
 
+/**
+ * Idioma pedido por el cliente: ?lang=en, o el Accept-Language del dispositivo
+ * si la app aún no manda nada. `normalizeLanguage` recorta a un idioma que
+ * realmente tengamos, así que un valor raro nunca rompe.
+ */
+function requestLanguage(req) {
+  return normalizeLanguage(req.query?.lang || req.body?.language || req.headers["accept-language"]);
+}
+
 const getCases = asyncHandler(async (req, res) => {
-  res.json({ cases: listCases() });
+  res.json({ cases: listCases(requestLanguage(req)), languages: availableLanguages() });
 });
 
 const getCaseById = asyncHandler(async (req, res) => {
-  const view = getPublicCaseView(req.params.id);
+  const view = getPublicCaseView(req.params.id, requestLanguage(req));
   if (!view) {
     res.status(404);
     throw new Error("Caso no encontrado");
@@ -62,18 +77,22 @@ const getProgress = asyncHandler(async (req, res) => {
 
 const startSession = asyncHandler(async (req, res) => {
   const { caseId } = req.body;
-  const caseData = getCase(caseId);
+  // El idioma se congela aquí: el resto de la partida lo lee de la sesión, no
+  // de la petición, para que el caso no cambie de idioma a media investigación.
+  const language = requestLanguage(req);
+  const caseData = getCase(caseId, language);
   if (!caseData) {
     res.status(404);
     throw new Error("Caso no encontrado");
   }
   const session = await GameSession.create({
     caseId,
+    language: caseData.language,
     userId: req.user?._id || null,
   });
   res.status(201).json({
     sessionId: session._id,
-    case: getPublicCaseView(caseId),
+    case: getPublicCaseView(caseId, language),
     status: session.status,
     discoveredClueIds: [],
     exploredObjectIds: [],
@@ -88,14 +107,14 @@ const getSession = asyncHandler(async (req, res) => {
     throw new Error("Sesión no encontrada");
   }
   assertOwnsSession(req, session);
-  const caseData = getCase(session.caseId);
+  const caseData = getCase(session.caseId, session.language);
   const interrogations = {};
   for (const [suspectId, turns] of session.interrogations.entries()) {
     interrogations[suspectId] = turns;
   }
   res.json({
     sessionId: session._id,
-    case: getPublicCaseView(session.caseId),
+    case: getPublicCaseView(session.caseId, session.language),
     status: session.status,
     discoveredClueIds: session.discoveredClueIds,
     discoveredClues: caseData.clues.filter((c) => session.discoveredClueIds.includes(c.id)),
@@ -122,7 +141,7 @@ const interrogateSuspect = asyncHandler(async (req, res) => {
     res.status(409);
     throw new Error("La partida ya terminó");
   }
-  const caseData = getCase(session.caseId);
+  const caseData = getCase(session.caseId, session.language);
   const suspect = caseData.suspects.find((s) => s.id === suspectId);
   if (!suspect) {
     res.status(404);
@@ -180,7 +199,7 @@ const exploreScene = asyncHandler(async (req, res) => {
     res.status(409);
     throw new Error("La partida ya terminó");
   }
-  const caseData = getCase(session.caseId);
+  const caseData = getCase(session.caseId, session.language);
   const scene = caseData.scenes.find((s) => s.id === sceneId);
   if (!scene) {
     res.status(404);
@@ -248,7 +267,7 @@ const accuse = asyncHandler(async (req, res) => {
     res.status(409);
     throw new Error("La partida ya terminó");
   }
-  const caseData = getCase(session.caseId);
+  const caseData = getCase(session.caseId, session.language);
   const suspect = caseData.suspects.find((s) => s.id === suspectId);
   if (!suspect) {
     res.status(404);

@@ -1,0 +1,253 @@
+{
+  "id": "villa-rossi",
+  "title": "Death at the Villa Rossi",
+  "language": "en",
+  "difficulty": "media",
+  "winRequirements": { "minKeyClues": 4 },
+  "synopsis": "Shipping magnate Marco Rossi is found dead in his study during a private dinner at his villa on the Amalfi Coast. The wine glass knocked over on the desk points to poisoning. Only three people were in the villa that night, and every one of them had reason to want him dead. You get a single chance to name the killer.",
+  "victim": {
+    "name": "Marco Rossi",
+    "age": 62,
+    "occupation": "Shipping magnate, owner of Rossi Shipping",
+    "description": "A hot-tempered womaniser, known for humiliating anyone who contradicted him in public. He had recently announced he would be changing his will.",
+    "causeOfDeath": "Cyanide poisoning, dissolved in red wine",
+    "dateOfDeath": "Saturday 21 June 2025",
+    "timeOfDeath": "22:47",
+    "discoveredBy": "The cook, when she brought in dessert at 23:05"
+  },
+  "setting": {
+    "location": "Villa Rossi, Positano, Italy",
+    "date": "Saturday night",
+    "context": "A private dinner with his wife, his business partner and his nephew. The staff had been sent home early, except the cook."
+  },
+  "suspects": [
+    {
+      "id": "elena",
+      "name": "Elena Bianchi",
+      "displayRole": "Marco's wife",
+      "age": 38,
+      "shortBio": "Former model, Marco's second wife for the past 6 years. Elegant, cold, calculating.",
+      "publicAlibi": "She was in her room getting ready from 22:00 until she heard the cook scream.",
+      "secretBackstory": "That very afternoon Marco had told her he was changing his will to leave her only the legal minimum and give the rest to his nephew. Elena had also found out Marco had a mistress in Milan and was planning to divorce her. She has a background in chemistry (she studied pharmacy before modelling).",
+      "personalityPrompt": "You speak with icy elegance, in short sentences, and avoid showing emotion. When you are made uncomfortable you answer with sarcasm or change the subject. You call the detective 'detective' with a certain disdain. You never admit weakness. If you are cornered, you attack the credibility of whoever is questioning you.",
+      "knowsAbout": [
+        {
+          "clueId": "testamento-cambio",
+          "topic": "The change to the will that Marco was planning",
+          "triggerKeywords": ["will", "inheritance", "money", "lawyer", "estate", "widow"],
+          "revealStrategy": "Deny knowing anything until the player mentions the will AND another piece of evidence. Then admit coldly that he 'had ridiculous plans, but nothing was signed'."
+        },
+        {
+          "clueId": "amante-milan",
+          "topic": "Marco's mistress in Milan",
+          "triggerKeywords": ["mistress", "affair", "another woman", "milan", "divorce", "cheating"],
+          "revealStrategy": "Deny it flatly at first. If the player pushes with concrete details, let it out bitterly: 'All Italian husbands are the same'."
+        }
+      ],
+      "hidesAbout": [
+        {
+          "topic": "Her background in pharmacy/chemistry",
+          "instruction": "NEVER mention that you studied pharmacy or that you know anything about chemistry. If they ask about your studies or about poisons, deflect by saying you only studied 'art and fashion'."
+        }
+      ],
+      "guilty": true
+    },
+    {
+      "id": "giorgio",
+      "name": "Giorgio Conti",
+      "displayRole": "Marco's business partner",
+      "age": 58,
+      "shortBio": "Co-founder of Rossi Shipping. A heavy-set man, deep voice, always impeccably dressed.",
+      "publicAlibi": "He went down to the study at 22:30 to fetch some papers, left at 22:40, and went up to his room to read until the scream.",
+      "secretBackstory": "Marco had caught him siphoning company funds (half a million euros) three months ago. Marco had given him until the following Monday to return the money or be reported to the police. Giorgio went into the study that night to beg for more time, but Marco laughed at him. When he left the study at 22:40, Marco was alive and drinking wine.",
+      "personalityPrompt": "You speak with authority in a deep voice, but there is a slight tremor if you are pressed about money or the company. You are formal, and speak in long, technical sentences about business. You sweat a little when you lie. You tend to steer conversations towards 'Marco's legacy as a businessman'. If you are cornered on something specific, you take offence with dignity.",
+      "knowsAbout": [
+        {
+          "clueId": "desfalco-empresa",
+          "topic": "The half-million-euro embezzlement",
+          "triggerKeywords": ["money", "company", "accounts", "funds", "audit", "rossi shipping", "monday"],
+          "revealStrategy": "Deny any irregularity. If the player mentions an audit OR the Monday deadline, go pale and admit there was 'an accounting misunderstanding we were going to clear up'."
+        },
+        {
+          "clueId": "discusion-despacho",
+          "topic": "The argument he had with Marco in the study",
+          "triggerKeywords": ["argument", "fight", "shouting", "study", "22:30", "before he died"],
+          "revealStrategy": "Admit that you went down to the study but say it was 'a cordial conversation about the quarter'. If the player mentions that someone heard shouting, admit there was 'a heated exchange' but insist Marco was alive when you left."
+        }
+      ],
+      "hidesAbout": [],
+      "guilty": false
+    },
+    {
+      "id": "luca",
+      "name": "Luca Rossi",
+      "displayRole": "Marco's nephew",
+      "age": 27,
+      "shortBio": "Son of Marco's late brother. A nervous young man, dressed casually, avoids eye contact.",
+      "publicAlibi": "He was out on the terrace smoking between 22:15 and 22:50, then went up to his room.",
+      "secretBackstory": "That afternoon Marco had told him he intended to leave him the bulk of the inheritance, which he took with shock rather than joy: Luca owes a gambling debt to dangerous people in Naples, due in two weeks, that the inheritance would have covered. He did NOT kill Marco, but he went into the study at 22:50 (after Giorgio) to ask for an advance, found Marco already dead, and fled in terror without telling anyone, afraid he would be blamed.",
+      "personalityPrompt": "You speak nervously, you stammer a little, you run your hand through your hair. You tend to answer with questions ('why are you asking me that?'). Your speech is informal, full of young slang. When you lie you give yourself away by looking at the floor. Your fear is genuine, and the detective doesn't fully understand it.",
+      "knowsAbout": [
+        {
+          "clueId": "deuda-juego",
+          "topic": "His gambling debt in Naples",
+          "triggerKeywords": ["debt", "gambling", "casino", "naples", "money", "trouble"],
+          "revealStrategy": "Deny it frantically at first. If the player mentions specific details (casino, Naples, the deadline), break down and admit it in tears."
+        },
+        {
+          "clueId": "cuerpo-encontrado-antes",
+          "topic": "That he entered the study at 22:50 and found Marco dead",
+          "triggerKeywords": ["study", "22:50", "found the body", "first", "did you see marco", "before the cook"],
+          "revealStrategy": "Deny having gone into the study. Only admit it if the player presents concrete evidence (fingerprints, someone saw him, cigarette ash). Then confess in tears that you saw the body and ran."
+        }
+      ],
+      "hidesAbout": [],
+      "guilty": false
+    }
+  ],
+  "scenes": [
+    {
+      "id": "despacho",
+      "name": "Marco's study",
+      "shortDescription": "An oak-panelled study overlooking the sea. Marco's body lies slumped across the desk.",
+      "fullDescription": "A large room with dark wood-panelled walls, an antique oak desk, and a picture window facing the Mediterranean. Marco Rossi's body is slumped over the desk, head to one side, a grimace of pain frozen on his face. A glass of red wine lies knocked over near his hand, staining some papers. The room smells of wine and something else, faintly bitter, like almonds.",
+      "objects": [
+        {
+          "id": "copa-vino",
+          "name": "Overturned wine glass",
+          "observation": "The glass is stained with red wine. Held close to the nose, there is a clear smell of bitter almonds, the classic sign of cyanide. There are still traces of a crystalline liquid mixed in with the wine.",
+          "revealsClueId": "veneno-cianuro"
+        },
+        {
+          "id": "papeles-escritorio",
+          "name": "Papers on the desk",
+          "observation": "They are handwritten drafts of a new will, dated today. Marco wrote in his own hand: 'everything to Luca, apart from Elena's legal share'. It is neither signed nor notarised, but the intent is clear.",
+          "revealsClueId": "testamento-cambio"
+        },
+        {
+          "id": "cenicero",
+          "name": "Ashtray beside the desk",
+          "observation": "There are three cigarette butts. Two are the brand Marco smoked. The third is a different brand, slim and menthol — the same one Luca Rossi smokes. The ash is still fresh.",
+          "revealsClueId": "cuerpo-encontrado-antes"
+        },
+        {
+          "id": "cajon-escritorio",
+          "name": "Desk drawer",
+          "observation": "It holds a folder labelled 'AUDIT - RS' with financial analyses showing €487,000 diverted over the last 18 months. There is a yellow sticky note: 'Giorgio - Monday 9am, or I call the police. M.'",
+          "revealsClueId": "desfalco-empresa"
+        }
+      ]
+    },
+    {
+      "id": "cocina",
+      "name": "The kitchen",
+      "shortDescription": "A large kitchen. The cook, Rosa, is preparing dessert.",
+      "fullDescription": "An industrial kitchen, spotless. Rosa, the cook (60, loyal to the family for 30 years), is making tiramisu. She is nervous but cooperative. She says she was the only one on the ground floor between 22:00 and 23:00, apart from seeing Giorgio come down towards the study at 22:30 and go back up at 22:40. She insists nobody else came down... though she admits she stepped out to the garden for five minutes to take out the rubbish at around 22:50.",
+      "objects": [
+        {
+          "id": "agenda-rosa",
+          "name": "Rosa's shopping list",
+          "observation": "Beside the list there is a note in the margin: 'Mrs Elena asked yesterday for mineral water from the cellar drum - second time this week'. Odd, considering there is filtered water in every room.",
+          "revealsClueId": "elena-baja-sotano"
+        }
+      ]
+    },
+    {
+      "id": "habitacion-elena",
+      "name": "Elena's room",
+      "shortDescription": "The master suite. Elena says she was here all evening.",
+      "fullDescription": "An enormous suite with a dressing room, marble bathroom and a balcony over the sea. Everything in neutral tones, expensive perfumes, designer clothes. The bed is made. On the dressing table there is half-used make-up.",
+      "objects": [
+        {
+          "id": "libros-elena",
+          "name": "Bookshelf",
+          "observation": "Mostly fashion magazines and novels, but at the back there are three old books on pharmacology and toxicology, inscribed 'University of Bologna, Faculty of Pharmacy, 2008'. The pages on alkaloids and cyanides are dog-eared.",
+          "revealsClueId": "elena-quimica"
+        },
+        {
+          "id": "papelera-bano",
+          "name": "Bathroom waste basket",
+          "observation": "Under some tissues, a discarded latex glove with a faint reddish stain (wine?) and a slight bitter smell."
+        }
+      ]
+    },
+    {
+      "id": "sotano",
+      "name": "The cellar / storeroom",
+      "shortDescription": "Wine cellar and storage.",
+      "fullDescription": "A cool cellar with hundreds of bottles on racks. There is also a storage area with old gardening tools. Dust covers most surfaces, except for patches with recent footprints.",
+      "objects": [
+        {
+          "id": "estante-pesticidas",
+          "name": "Shelf of gardening products",
+          "observation": "There is an old jar of industrial pesticide, marked with a skull, labelled 'Potassium cyanide - AGRICULTURAL USE - 1987'. The jar is open and nearly empty. There is a clean partial handprint in the dust on the shelf, as though someone had recently taken something from nearby.",
+          "revealsClueId": "fuente-veneno"
+        }
+      ]
+    }
+  ],
+  "clues": [
+    {
+      "id": "veneno-cianuro",
+      "title": "Cyanide in the glass",
+      "description": "Marco's wine glass contains cyanide. The smell of bitter almonds and the crystalline residue confirm it."
+    },
+    {
+      "id": "testamento-cambio",
+      "title": "Imminent change to the will",
+      "description": "Marco planned to leave almost everything to his nephew Luca and only the legal minimum to Elena. The draft was unsigned."
+    },
+    {
+      "id": "amante-milan",
+      "title": "Mistress in Milan",
+      "description": "Marco had a mistress in Milan and was planning to divorce Elena."
+    },
+    {
+      "id": "desfalco-empresa",
+      "title": "Giorgio's embezzlement",
+      "description": "Giorgio diverted €487,000 from Rossi Shipping. Marco had given him until Monday to return it or be reported."
+    },
+    {
+      "id": "discusion-despacho",
+      "title": "Giorgio-Marco argument",
+      "description": "Giorgio and Marco argued heatedly in the study between 22:30 and 22:40. Marco was alive when Giorgio left."
+    },
+    {
+      "id": "deuda-juego",
+      "title": "Luca's gambling debt",
+      "description": "Luca owes a gambling debt to dangerous people in Naples, due in two weeks. The inheritance would have saved his life."
+    },
+    {
+      "id": "cuerpo-encontrado-antes",
+      "title": "Luca found the body first",
+      "description": "Luca went into the study at 22:50, found Marco already dead, and fled in terror without telling anyone."
+    },
+    {
+      "id": "elena-quimica",
+      "title": "Elena studied pharmacy",
+      "description": "Elena studied pharmacy at the University of Bologna. She has toxicology books with the pages on cyanides marked."
+    },
+    {
+      "id": "elena-baja-sotano",
+      "title": "Elena goes down to the cellar often",
+      "description": "Elena has gone down to the cellar twice this week on the excuse of fetching mineral water, despite having filtered water in her room."
+    },
+    {
+      "id": "fuente-veneno",
+      "title": "Source of the cyanide",
+      "description": "In the cellar there is an old jar of agricultural potassium cyanide, nearly empty, and recent prints in the dust on the shelf."
+    }
+  ],
+  "killerId": "elena",
+  "solution": {
+    "summary": "Elena Bianchi poisoned Marco with potassium cyanide taken from the old agricultural jar in the cellar.",
+    "motive": "Marco was about to change his will to leave her only the legal minimum, he was going to ask for a divorce over his mistress in Milan, and Elena needed to hold on to the estate she considered hers after 6 years of marriage.",
+    "means": "Her training in pharmacy (deliberately hidden) let her measure out the cyanide. She used the agricultural jar from the cellar. The latex glove in her waste basket was for handling the poison without contaminating herself.",
+    "opportunity": "She went down to Marco's study between Giorgio leaving (22:40) and Luca going in (22:50) — barely 10 minutes. The cook was taking out the rubbish during exactly those minutes.",
+    "keyClues": ["veneno-cianuro", "testamento-cambio", "elena-quimica", "fuente-veneno", "elena-baja-sotano"]
+  },
+  "redHerrings": [
+    "Giorgio had a motive (the embezzlement) and was in the study, but Marco was alive when he left.",
+    "Luca had debts and found the body, but his panic is genuine — besides, he would have inherited more with Marco alive a few more days to sign the will."
+  ]
+}

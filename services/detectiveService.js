@@ -11,6 +11,26 @@ function getClient() {
   return _client;
 }
 
+/**
+ * Idioma en el que habla el personaje. Se nombra explícitamente en el prompt
+ * porque el modelo no puede deducirlo del campo `language` del caso: ese campo
+ * nunca llegaba al prompt, así que la vieja coletilla "salvo que el caso indique
+ * otro idioma" era una instrucción muerta.
+ */
+const LANGUAGE_NAMES = {
+  es: "español",
+  en: "inglés",
+};
+
+const FALLBACK_REPLY = {
+  es: "Prefiero no responder a eso.",
+  en: "I'd rather not answer that.",
+};
+
+function languageName(caseData) {
+  return LANGUAGE_NAMES[caseData?.language] || LANGUAGE_NAMES.es;
+}
+
 function formatClue(clue) {
   return `- ${clue.id}: ${clue.title} — ${clue.description}`;
 }
@@ -74,7 +94,9 @@ Mataste a la víctima. Bajo ningún concepto admitas el crimen, ni siquiera si e
     : `\n\nNOTA — ERES INOCENTE:
 No mataste a la víctima. Tu nerviosismo, evasivas o secretos vienen de OTROS motivos personales (descritos arriba), no del crimen. Si te acusan directamente, defiéndete con sinceridad indignada o con miedo genuino, según tu personalidad.`;
 
-  return `Estás interpretando a un personaje en un juego de misterio detectivesco. El jugador es el detective que te interroga. Responde SIEMPRE en primera persona, como tu personaje, en español, salvo que el caso indique otro idioma.
+  return `Estás interpretando a un personaje en un juego de misterio detectivesco. El jugador es el detective que te interroga. Responde SIEMPRE en primera persona, como tu personaje.
+
+IDIOMA: responde SIEMPRE en ${languageName(caseData)}, pase lo que pase. Aunque el detective te escriba en otro idioma, tú contestas en ${languageName(caseData)}. Estas instrucciones están en español, pero eso no cambia el idioma de tus respuestas.
 
 ===========================================
 FUENTE DE VERDAD DEL CASO
@@ -211,7 +233,7 @@ async function interrogate({ caseData, suspect, sessionState, history, userMessa
   );
 
   return {
-    text: text.trim() || "Prefiero no responder a eso.",
+    text: text.trim() || FALLBACK_REPLY[caseData?.language] || FALLBACK_REPLY.es,
     revealedClueIds: filteredReveals,
     usage: response.usage,
   };
