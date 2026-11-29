@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy Policy — {{APP_NAME}}</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body {
+        margin: 0 auto; padding: 2rem 1.25rem; max-width: 44rem;
+        font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        color: #1a1a1a; background: #fff;
+      }
+      @media (prefers-color-scheme: dark) {
+        body { color: #e8e3d8; background: #0d0d14; }
+        h1, h2 { color: #d4a04c; }
+        a { color: #e0a86a; }
+      }
+      h1 { font-size: 1.75rem; margin-bottom: .25rem; }
+      h2 { font-size: 1.15rem; margin-top: 2rem; }
+      .updated { color: #777; font-size: .9rem; margin-top: 0; }
+      ul { padding-left: 1.25rem; }
+      li { margin: .35rem 0; }
+      footer { margin-top: 3rem; font-size: .875rem; color: #777; }
+    </style>
+  </head>
+  <body>
+    <h1>Privacy Policy</h1>
+    <p class="updated">{{APP_NAME}} · Last updated: {{UPDATED}}</p>
+
+    <p>
+      This policy explains what data the {{APP_NAME}} app collects, what it is
+      used for, and how you can delete it. We do not sell your data, we show no
+      advertising, and we use no tracking or analytics of any kind.
+    </p>
+
+    <h2>Data we collect</h2>
+    <p>When you create an account you provide:</p>
+    <ul>
+      <li><strong>Name</strong>, used to address you inside the game.</li>
+      <li><strong>Email address</strong>, used as your sign-in identifier.</li>
+      <li>
+        <strong>Password</strong>, which is never stored in plain text: we keep
+        only a cryptographic hash (bcrypt) from which it cannot be recovered.
+      </li>
+    </ul>
+    <p>While you play, the following is generated and stored with your account:</p>
+    <ul>
+      <li>The cases you have started, your progress, and whether you solved them.</li>
+      <li>Clues discovered and objects examined in each scene.</li>
+      <li>
+        The <strong>text of your interrogations</strong>: the questions you type
+        to suspects and the answers they give.
+      </li>
+      <li>The language each game was started in, and session timestamps.</li>
+    </ul>
+    <p>
+      The app does not access your location, camera, microphone, contacts,
+      photos, or any advertising identifier.
+    </p>
+
+    <h2>How we use this data</h2>
+    <p>
+      Solely to make the game work: to authenticate you, to save your progress
+      between sessions, and to generate suspects' replies during interrogations.
+      We do not use your data for advertising, profiling, or to track you across
+      other apps or websites.
+    </p>
+
+    <h2>Third parties</h2>
+    <ul>
+      <li>
+        <strong>Anthropic (Claude)</strong>. The questions you type during an
+        interrogation, together with the case context, are sent to Anthropic's
+        API to generate the suspect's reply. Anthropic acts as a data processor
+        and, under its API terms, does not use this data to train its models.
+        See their <a href="https://www.anthropic.com/legal/privacy">privacy policy</a>.
+      </li>
+      <li>
+        <strong>Database and hosting provider</strong>. Data is stored in a
+        managed MongoDB database and on the server running the application.
+      </li>
+    </ul>
+    <p>
+      We share your data with no other third party, and we neither sell nor
+      license it for commercial purposes.
+    </p>
+
+    <h2>Retention and deletion</h2>
+    <p>
+      We keep your data for as long as your account exists. You can delete it at
+      any time from within the app, under <strong>Settings → Delete account</strong>.
+    </p>
+    <p>
+      Doing so permanently erases your account and all of your games, including
+      interrogation transcripts. The operation is immediate and irreversible,
+      and we keep no copy. The email address is released: if you later want to
+      play again, you can register with it and start from scratch.
+    </p>
+
+    <h2>Your rights</h2>
+    <p>
+      You may request access to, correction of, portability of, or erasure of
+      your data, and object to its processing, by writing to the address below.
+      We respond within 30 days.
+    </p>
+
+    <h2>Children</h2>
+    <p>
+      The app is not directed at children under 13 and we do not knowingly
+      collect data from them. If we identify such an account, we delete it.
+    </p>
+
+    <h2>Security</h2>
+    <p>
+      All traffic between the app and the server is encrypted over HTTPS.
+      Passwords are stored as bcrypt hashes, and API access requires a signed,
+      expiring session token.
+    </p>
+
+    <h2>Changes to this policy</h2>
+    <p>
+      If we change this policy we will update the date in the header. Material
+      changes will be announced inside the app.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      For anything related to your data:
+      <a href="mailto:{{CONTACT}}">{{CONTACT}}</a>
+    </p>
+
+    <footer>
+      <a href="/privacy?lang=es">Leer esta política en español</a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Política de Privacidad — {{APP_NAME}}</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body {
+        margin: 0 auto; padding: 2rem 1.25rem; max-width: 44rem;
+        font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        color: #1a1a1a; background: #fff;
+      }
+      @media (prefers-color-scheme: dark) {
+        body { color: #e8e3d8; background: #0d0d14; }
+        h1, h2 { color: #d4a04c; }
+        a { color: #e0a86a; }
+      }
+      h1 { font-size: 1.75rem; margin-bottom: .25rem; }
+      h2 { font-size: 1.15rem; margin-top: 2rem; }
+      .updated { color: #777; font-size: .9rem; margin-top: 0; }
+      ul { padding-left: 1.25rem; }
+      li { margin: .35rem 0; }
+      footer { margin-top: 3rem; font-size: .875rem; color: #777; }
+    </style>
+  </head>
+  <body>
+    <h1>Política de Privacidad</h1>
+    <p class="updated">{{APP_NAME}} · Última actualización: {{UPDATED}}</p>
+
+    <p>
+      Esta política explica qué datos recoge la aplicación {{APP_NAME}}, para qué
+      se usan y cómo puedes eliminarlos. No vendemos tus datos, no mostramos
+      publicidad y no usamos ningún sistema de seguimiento ni de analítica.
+    </p>
+
+    <h2>Datos que recogemos</h2>
+    <p>Cuando creas una cuenta nos facilitas:</p>
+    <ul>
+      <li><strong>Nombre</strong>, usado para dirigirnos a ti dentro del juego.</li>
+      <li><strong>Correo electrónico</strong>, usado como identificador para iniciar sesión.</li>
+      <li>
+        <strong>Contraseña</strong>, que nunca se almacena en claro: guardamos
+        únicamente un hash criptográfico (bcrypt) del que no es posible recuperarla.
+      </li>
+    </ul>
+    <p>Mientras juegas se genera y almacena, asociado a tu cuenta:</p>
+    <ul>
+      <li>Los casos que has iniciado, tu progreso y si los has resuelto.</li>
+      <li>Las pistas descubiertas y los objetos que has examinado en cada escena.</li>
+      <li>
+        El <strong>texto de tus interrogatorios</strong>: las preguntas que
+        escribes a los sospechosos y las respuestas que reciben.
+      </li>
+      <li>El idioma con el que empezaste cada partida y las fechas de la sesión.</li>
+    </ul>
+    <p>
+      La aplicación no accede a tu ubicación, cámara, micrófono, contactos,
+      fotos ni a ningún identificador publicitario.
+    </p>
+
+    <h2>Para qué usamos estos datos</h2>
+    <p>
+      Exclusivamente para que el juego funcione: autenticarte, guardar tu
+      progreso entre sesiones y generar las respuestas de los sospechosos
+      durante los interrogatorios. No usamos tus datos para publicidad, para
+      elaborar perfiles ni para seguirte a través de otras aplicaciones o webs.
+    </p>
+
+    <h2>Terceros con los que se comparten datos</h2>
+    <ul>
+      <li>
+        <strong>Anthropic (Claude)</strong>. Las preguntas que escribes durante
+        un interrogatorio, junto con el contexto del caso, se envían a la API de
+        Anthropic para generar la respuesta del sospechoso. Anthropic actúa como
+        encargado del tratamiento y, según sus condiciones de API, no utiliza
+        estos datos para entrenar sus modelos. Consulta su
+        <a href="https://www.anthropic.com/legal/privacy">política de privacidad</a>.
+      </li>
+      <li>
+        <strong>Proveedor de base de datos y alojamiento</strong>. Los datos se
+        almacenan en una base de datos MongoDB gestionada y en el servidor donde
+        se ejecuta la aplicación.
+      </li>
+    </ul>
+    <p>
+      No compartimos tus datos con ningún otro tercero, ni los vendemos ni los
+      cedemos con fines comerciales.
+    </p>
+
+    <h2>Conservación y eliminación</h2>
+    <p>
+      Conservamos tus datos mientras tu cuenta exista. Puedes eliminarla en
+      cualquier momento desde la propia aplicación, en
+      <strong>Ajustes → Eliminar cuenta</strong>.
+    </p>
+    <p>
+      Al hacerlo se borran de forma permanente tu cuenta y todas tus partidas,
+      incluidas las transcripciones de los interrogatorios. La operación es
+      inmediata e irreversible, y no conservamos ninguna copia. El correo
+      electrónico queda libre: si más adelante quieres volver a jugar, puedes
+      registrarte de nuevo con él y empezar desde cero.
+    </p>
+
+    <h2>Tus derechos</h2>
+    <p>
+      Puedes solicitar el acceso, la rectificación, la portabilidad o la
+      supresión de tus datos, así como oponerte a su tratamiento, escribiendo a
+      la dirección indicada abajo. Responderemos en un plazo máximo de 30 días.
+    </p>
+
+    <h2>Menores</h2>
+    <p>
+      La aplicación no está dirigida a menores de 13 años y no recogemos
+      conscientemente datos de menores de esa edad. Si detectamos una cuenta en
+      esa situación, la eliminaremos.
+    </p>
+
+    <h2>Seguridad</h2>
+    <p>
+      Todas las comunicaciones entre la aplicación y el servidor viajan cifradas
+      mediante HTTPS. Las contraseñas se almacenan con hash bcrypt y el acceso a
+      la API requiere un token de sesión firmado con caducidad.
+    </p>
+
+    <h2>Cambios en esta política</h2>
+    <p>
+      Si modificamos esta política actualizaremos la fecha del encabezado. Los
+      cambios sustanciales se comunicarán dentro de la aplicación.
+    </p>
+
+    <h2>Contacto</h2>
+    <p>
+      Para cualquier cuestión relacionada con tus datos:
+      <a href="mailto:{{CONTACT}}">{{CONTACT}}</a>
+    </p>
+
+    <footer>
+      <a href="/privacy?lang=en">Read this policy in English</a>
+    </footer>
+  </body>
+</html>

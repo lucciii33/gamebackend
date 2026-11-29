@@ -20,6 +20,10 @@ app.use(express.json({ limit: "1mb" }));
 app.use(express.urlencoded({ extended: false, limit: "1mb" }));
 app.use(cors());
 
+// Páginas legales públicas (sin /api): es la URL que pide App Store Connect y
+// a la que enlaza la app desde Ajustes y desde el registro.
+app.use(require("./routes/legalRoutes"));
+
 app.use("/api/user", require("./routes/userRoutes"));
 app.use("/api/checkout", require("./routes/checkoutRoutes"));
 app.use("/api/game-auth", require("./routes/gameAuthRoutes"));
